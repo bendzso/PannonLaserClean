@@ -9,9 +9,12 @@
 			<div>
 				<div class="flex items-center gap-3 mb-4">
 					<img
-						src="/gallery/logo.png"
-						alt="Pannon Laser Clean logó"
-						class="h-18 w-auto rounded-lg"
+						src="/brand/PLC_fekvo_szines_atlatszo.svg"
+						alt="Pannon Laser Clean"
+						width="1800"
+						height="700"
+						loading="lazy"
+						class="h-16 w-auto"
 					/>
 				</div>
 				<p class="text-gray-600 text-sm leading-relaxed">

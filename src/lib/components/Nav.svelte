@@ -37,9 +37,11 @@
 				onclick={close}
 			>
 				<img
-					src="/gallery/logo.png"
-					alt="Pannon Laser Clean logó"
-					class="h-18 w-auto rounded-lg"
+					src="/brand/PLC_fekvo_szines_atlatszo.svg"
+					alt="Pannon Laser Clean"
+					width="1800"
+					height="700"
+					class="h-11 lg:h-14 w-auto"
 				/>
 			</a>
 

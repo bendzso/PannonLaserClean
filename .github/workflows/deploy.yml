@@ -1,34 +1,17 @@
-name: Build & Deploy
+name: Deploy
 
+# A szerveren futó update.sh végzi a buildet és a pm2 újraindítást
+# (SvelteKit + adapter-node; az adatbázis és a feltöltések a szerveren maradnak).
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci --legacy-peer-deps
-
-      - name: Build
-        run: npm run build
-        env:
-          VITE_EMAILJS_SERVICE_ID: ${{ secrets.VITE_EMAILJS_SERVICE_ID }}
-          VITE_EMAILJS_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_TEMPLATE_ID }}
-          VITE_EMAILJS_PUBLIC_KEY: ${{ secrets.VITE_EMAILJS_PUBLIC_KEY }}
-
-      - name: Deploy to server
+      - name: Update on server
         uses: appleboy/ssh-action@v1
         with:
           host: 87.229.85.114
@@ -36,15 +19,4 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: 22
           script: |
-            rm -rf /home/pannonlaserclean/public_html/*
-
-      - name: Upload build via rsync
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: 87.229.85.114
-          username: pannonlaserclean
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: 22
-          source: "build/*"
-          target: "/home/pannonlaserclean/public_html/"
-          strip_components: 1
+            cd /home/pannonlaserclean/app && ./update.sh

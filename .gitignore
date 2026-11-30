@@ -21,3 +21,10 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Adatbázis és feltöltések (szerveren élnek, nem a repóban)
+/data
+/uploads
+*.db
+*.db-shm
+*.db-wal

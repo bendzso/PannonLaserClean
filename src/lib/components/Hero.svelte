@@ -15,7 +15,7 @@
 		z-index: 1;
 	"></div>
 
-	<div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32" style="z-index: 2;">
+	<div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,480px)] gap-12 items-center" style="z-index: 2;">
 		<div class="max-w-3xl">
 
 			<!-- Badge -->
@@ -68,6 +68,19 @@
 				</a>
 			</div>
 		</div>
+
+		<!-- Online logó – nagy méretben -->
+		<div class="hero-logo relative mx-auto w-full max-w-[300px] sm:max-w-[360px] lg:max-w-none">
+			<div class="absolute inset-[8%] rounded-full bg-[#6255D9]/25 blur-3xl" aria-hidden="true"></div>
+			<img
+				src="/brand/PLC_online.webp"
+				alt="Pannon Laser Clean – online logó"
+				width="1024"
+				height="1536"
+				fetchpriority="high"
+				class="relative w-full h-auto"
+			/>
+		</div>
 	</div>
 
 	<!-- Scroll indicator -->
@@ -76,3 +89,19 @@
 		<div class="w-px h-12 bg-gradient-to-b from-orange-500/60 to-transparent"></div>
 	</div>
 </section>
+
+<style>
+	/* A sötét háttér széleit elhalványítjuk, hogy az online logó beleolvadjon az oldalba */
+	.hero-logo img {
+		-webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 46%, #000 55%, transparent 100%);
+		mask-image: radial-gradient(ellipse 72% 70% at 50% 46%, #000 55%, transparent 100%);
+		animation: hero-float 7s ease-in-out infinite;
+	}
+	@keyframes hero-float {
+		0%, 100% { transform: translateY(0); }
+		50% { transform: translateY(-10px); }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.hero-logo img { animation: none; }
+	}
+</style>

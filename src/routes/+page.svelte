@@ -12,6 +12,8 @@
 	import TrustBlock from '$lib/components/TrustBlock.svelte';
 	import ContactForm from '$lib/components/ContactForm.svelte';
 	import Footer from '$lib/components/Footer.svelte';
+
+	let { data } = $props();
 </script>
 
 <div class="relative min-h-screen">
@@ -25,8 +27,8 @@
 			<Services />
 			<WhyLaser />
 			<HowWeWork />
-			<Gallery />
-			<BeforeAfter />
+			<Gallery works={data.works} />
+			<BeforeAfter pairs={data.pairs} />
 			<FAQ />
 			<TrustBlock />
 			<ContactForm />
